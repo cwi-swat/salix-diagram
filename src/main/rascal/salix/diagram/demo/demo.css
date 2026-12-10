@@ -1,0 +1,31 @@
+html, body { height: 100%; margin: 0; }
+body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #0f172a; background: #fff; }
+
+.app { display: grid; grid-template-columns: 210px 1fr 280px; height: 100vh; }
+.sidebar { padding: 10px; border-right: 1px solid #e2e8f0; overflow: auto; background: #f1f5f9; }
+.main { display: flex; flex-direction: column; min-width: 0; }
+.main > svg.dg-canvas { flex: 1; min-height: 0; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; border-bottom: 1px solid #e2e8f0; }
+.header h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.source { padding: 10px 14px; border-left: 1px solid #e2e8f0; overflow: auto; background: #0f172a; color: #e2e8f0; }
+.source h3 { margin: 0 0 8px; color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.source pre { margin: 0; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+
+.inspector { margin-top: 18px; font-size: 13px; }
+.inspector h3 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; }
+.inspector label { display: block; margin: 8px 0 2px; color: #475569; }
+.inspector input[type=text] { width: 100%; box-sizing: border-box; padding: 3px 6px; font: inherit; border: 1px solid #cbd5e1; border-radius: 4px; }
+.inspector ul { margin: 4px 0; padding-left: 18px; }
+.inspector .hint { color: #64748b; }
+
+/* class diagram vertices */
+.uml-class .dg-content { padding: 0; display: flex; flex-direction: column; }
+.uml-name { padding: 6px 8px; text-align: center; font-weight: 600; border-bottom: 1px solid #334155; }
+.uml-name.uml-abstract { font-style: italic; }
+.uml-fields { padding: 3px 6px; font: 12px/1.6 ui-monospace, Menlo, monospace; }
+.uml-field .dg-text { white-space: pre; }
+.uml-add {
+  margin-top: 2px; padding: 0 4px; font: 11px system-ui, sans-serif; color: #64748b;
+  background: none; border: 1px dashed #cbd5e1; border-radius: 3px; cursor: pointer;
+}
+.uml-add:hover { color: #1d4ed8; border-color: #93c5fd; }

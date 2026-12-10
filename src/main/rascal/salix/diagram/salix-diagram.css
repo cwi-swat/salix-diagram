@@ -1,0 +1,140 @@
+/* Default look of the Salix diagram editor; override freely. */
+
+.dg-canvas {
+  display: block;
+  background: #f8fafc;
+  font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #0f172a;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+.dg-canvas:active { cursor: grabbing; }
+.dg-canvas:focus-visible { box-shadow: inset 0 0 0 2px #93c5fd; }
+
+.dg-grid-line { fill: none; stroke: #e2e8f0; stroke-width: 1; }
+
+/* vertices */
+.dg-node { cursor: move; }
+.dg-node.dg-dragging { opacity: 0.85; }
+.dg-node-fo { overflow: visible; }
+.dg-content {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  overflow: hidden;
+}
+.dg-content.dg-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.dg-outline { fill: none; stroke: #3b82f6; stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+.dg-resize { fill: #fff; stroke: #3b82f6; stroke-width: 1.5; cursor: nwse-resize; }
+.dg-resize-preview { fill: none; stroke: #3b82f6; stroke-width: 1; stroke-dasharray: 4 3; pointer-events: none; }
+.dg-port {
+  fill: #fff;
+  stroke: #3b82f6;
+  stroke-width: 1.5;
+  cursor: crosshair;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.dg-node:hover .dg-port, .dg-node.dg-selected .dg-port { opacity: 1; }
+.dg-port:hover { fill: #3b82f6; }
+.dg-node.dg-connect-target .dg-shape { filter: drop-shadow(0 0 4px #3b82f6); }
+
+/* edges */
+.dg-edge { cursor: pointer; }
+.dg-edge-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.dg-edge-line { pointer-events: none; }
+.dg-edge:hover .dg-edge-line { stroke-width: 2.5; }
+.dg-edge.dg-selected .dg-edge-line { stroke: #3b82f6; stroke-width: 2.5; }
+.dg-edge-label-fo { overflow: visible; }
+.dg-edge-label {
+  display: inline-block;
+  padding: 1px 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #334155;
+  background: rgba(248, 250, 252, 0.92);
+  border-radius: 3px;
+}
+.dg-edge.dg-selected .dg-edge-label { color: #1d4ed8; }
+.dg-temp-edge { fill: none; stroke: #3b82f6; stroke-width: 1.5; stroke-dasharray: 5 4; pointer-events: none; }
+
+.dg-head-filled { fill: context-stroke; stroke: none; }
+.dg-head-open { fill: none; stroke: context-stroke; stroke-width: 1.5; }
+.dg-head-hollow { fill: #fff; stroke: context-stroke; stroke-width: 1.5; }
+
+/* in-place editable text */
+.dg-text {
+  display: inline-block;
+  min-width: 1.5em;
+  min-height: 1.3em;
+  padding: 0 2px;
+  border-radius: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.dg-edge-label .dg-text { white-space: pre; }
+.dg-text[data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  font-style: italic;
+}
+.dg-text:hover { background: rgba(59, 130, 246, 0.08); }
+.dg-text.dg-editing {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  background: #fff;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+/* palette */
+.dg-palette { display: flex; flex-direction: column; gap: 4px; font: 13px system-ui, sans-serif; }
+.dg-palette-group {
+  margin: 10px 2px 2px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.dg-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dg-tool:hover { background: #eff6ff; border-color: #93c5fd; }
+.dg-edge-tool { cursor: pointer; }
+.dg-edge-tool.dg-active { background: #dbeafe; border-color: #3b82f6; }
+.dg-tool-icon { flex: none; overflow: visible; }
+.dg-tool-icon * { vector-effect: non-scaling-stroke; }
+
+/* toolbar */
+.dg-toolbar { display: flex; align-items: center; gap: 4px; font: 13px system-ui, sans-serif; }
+.dg-btn {
+  padding: 3px 9px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.dg-btn:hover:not(:disabled) { background: #f1f5f9; }
+.dg-btn:disabled { color: #94a3b8; cursor: default; }
+.dg-zoom-level { min-width: 3.5em; text-align: center; color: #475569; font-variant-numeric: tabular-nums; }
